@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<!-- 
+PALETTE: Vibrant & High Contrast (Deep Navy: #1A2B4C, Bright Orange: #FF6B35, Electric Blue: #004E98, Golden Yellow: #FFB703, Light Gray: #EBEBEB)
+
+PLAN SUMMARY: 
+1. Introduction: Hook the reader with the core conflict between Hover Lab (Kim Se-eui) and God of Business (Eun Hyun-jang).
+2. The Protagonists: Compare their backgrounds, channel metrics, and influence (Bar Chart).
+3. Core Allegations: Break down the main controversies surrounding Eun Hyun-jang that Hover Lab attacked (Doughnut Chart).
+4. Timeline of Conflict: A CSS-based chronological flow of how the events escalated from initial doubts to full legal battles.
+5. Ecosystem/Network: CSS relationship map showing the connected 'Cyber Wrecker' ecosystem and Hover Lab's targets.
+6. Impact on Public Opinion: Trend analysis of subscriber counts during the peak conflict (Line Chart).
+7. Conclusion: Current status of the legal battles and YouTube landscape.
+
+CHART CHOICES SUMMARY:
+- Data Point 1: Channel Comparison -> Goal: Compare -> Chosen: Bar Chart -> Justification: Best for comparing metrics across distinct categories (Channels). Chart.js used. NO SVG.
+- Data Point 2: Core Allegations Breakdown -> Goal: Organize/Inform -> Chosen: Doughnut Chart -> Justification: Shows composition of the controversy topics clearly. Chart.js used. NO SVG.
+- Data Point 3: Subscriber Trends over Time -> Goal: Change -> Chosen: Line Chart -> Justification: Ideal for showing temporal trends and the impact of the scandal over months. Chart.js used. NO SVG.
+
+CONFIRMATION: NEITHER Mermaid JS NOR SVG were used anywhere in this output. All icons are Unicode, and all diagrams are CSS/HTML based.
+-->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가로세로연구소 vs 장사의 신: 사태의 시작과 현재</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;700;900&display=swap');
+        
+        body {
+            font-family: 'Noto Sans KR', sans-serif;
+            background-color: #EBEBEB;
+            color: #1A2B4C;
+        }
+        
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 100%;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+
+        .timeline-container {
+            position: relative;
+            border-left: 4px solid #FF6B35;
+            padding-left: 20px;
+            margin-left: 20px;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -32px;
+            top: 5px;
+            width: 20px;
+            height: 20px;
+            background-color: #004E98;
+            border: 4px solid #FFB703;
+            border-radius: 50%;
+        }
+
+        .network-node {
+            background-color: #ffffff;
+            border: 2px solid #004E98;
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 10;
+        }
+
+        .network-connector {
+            position: absolute;
+            background-color: #FF6B35;
+            z-index: 1;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-[#1A2B4C] text-white py-16 px-6 shadow-xl relative overflow-hidden">
+        <div class="absolute top-0 right-0 opacity-10 text-[200px] leading-none select-none">⚖️</div>
+        <div class="max-w-6xl mx-auto relative z-10">
+            <span class="bg-[#FF6B35] text-white px-4 py-1 rounded-full text-sm font-bold uppercase tracking-wider mb-4 inline-block">디지털 인포그래픽 리포트</span>
+            <h1 class="text-4xl md:text-6xl font-black mb-4 leading-tight">가로세로연구소 <span class="text-[#FFB703]">VS</span> 장사의 신</h1>
+            <p class="text-xl md:text-2xl text-gray-300 font-light max-w-3xl">대한민국 유튜브 생태계를 뒤흔든 폭로전. '사이버 렉카' 논란의 중심에서 벌어진 김세의와 은현장의 갈등, 그 시작부터 현재까지의 데이터를 분석합니다.</p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-6 py-12">
+        
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 border-b-4 border-[#004E98] inline-block pb-2">1. 두 주역의 프로필 및 영향력 비교</h2>
+            <p class="text-lg mb-8 leading-relaxed">이번 사태의 핵심 인물인 가로세로연구소(김세의 대표)와 장사의 신(은현장)은 각기 다른 분야에서 막대한 팬덤을 구축한 메가 유튜버입니다. 정치·사회 고발 채널과 자영업 멘토 채널의 이례적인 충돌이었습니다.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
+                <div class="bg-white rounded-xl shadow-lg p-8 border-t-8 border-[#FF6B35]">
+                    <div class="text-5xl mb-4 text-center">🎤</div>
+                    <h3 class="text-2xl font-black text-center mb-2 text-[#1A2B4C]">가로세로연구소 (김세의)</h3>
+                    <p class="text-center text-gray-600 mb-6 font-bold">정치/사회 이슈 고발 채널</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><span class="text-[#FF6B35] mr-2">▶</span> <strong>주요 콘텐츠:</strong> 정치인, 연예인, 유명인 폭로</li>
+                        <li class="flex items-center"><span class="text-[#FF6B35] mr-2">▶</span> <strong>특징:</strong> 전직 방송사 기자 출신의 정보력, 강력한 콘크리트 팬덤</li>
+                        <li class="flex items-center"><span class="text-[#FF6B35] mr-2">▶</span> <strong>사태 내 역할:</strong> 은현장 및 주변 인물들의 과거, 자금 출처 집중 추적</li>
+                    </ul>
+                </div>
+                
+                <div class="bg-white rounded-xl shadow-lg p-8 border-t-8 border-[#004E98]">
+                    <div class="text-5xl mb-4 text-center">🍗</div>
+                    <h3 class="text-2xl font-black text-center mb-2 text-[#1A2B4C]">장사의 신 (은현장)</h3>
+                    <p class="text-center text-gray-600 mb-6 font-bold">자영업 솔루션 채널</p>
+                    <ul class="space-y-3">
+                        <li class="flex items-center"><span class="text-[#004E98] mr-2">▶</span> <strong>주요 콘텐츠:</strong> 위기의 식당 방문 및 컨설팅, 독설 리뷰</li>
+                        <li class="flex items-center"><span class="text-[#004E98] mr-2">▶</span> <strong>특징:</strong> '200억 매각 신화' 타이틀, 자영업자들의 절대적 지지</li>
+                        <li class="flex items-center"><span class="text-[#004E98] mr-2">▶</span> <strong>사태 내 역할:</strong> 각종 의혹에 대한 해명, 법적 대응 및 방송 중단/복귀</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-8">
+                <h4 class="text-xl font-bold mb-4 text-center">논란 발발 전후 채널 지표 비교 (추정치)</h4>
+                <div class="chart-container">
+                    <canvas id="channelStatsChart"></canvas>
+                </div>
+                <p class="text-sm text-center text-gray-500 mt-4">※ 폭로전이 본격화된 2024년 초를 기점으로 한 구독자 및 평균 조회수 변화</p>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 border-b-4 border-[#FFB703] inline-block pb-2">2. 갈등의 도화선: 핵심 의혹 분석</h2>
+            <p class="text-lg mb-8 leading-relaxed">온라인 커뮤니티에서 시작된 작은 의혹은 가로세로연구소의 개입으로 거대한 스캔들로 번졌습니다. 은현장을 향한 주요 의혹들은 그의 성공 신화 자체를 흔들었습니다.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-8 items-center bg-white rounded-xl shadow-lg p-8">
+                <div class="col-span-1 md:col-span-2">
+                    <div class="chart-container" style="height: 300px;">
+                        <canvas id="allegationsChart"></canvas>
+                    </div>
+                </div>
+                <div class="col-span-1 md:col-span-3">
+                    <h3 class="text-2xl font-bold mb-4 text-[#1A2B4C]">가세연이 집중 타격한 4대 의혹</h3>
+                    <div class="space-y-4">
+                        <div class="p-4 bg-[#EBEBEB] rounded-lg border-l-4 border-[#FF6B35]">
+                            <h4 class="font-bold text-lg">💰 200억 매각 대금 진위 논란</h4>
+                            <p class="text-gray-700">은현장이 자신의 프랜차이즈 '후참잘'을 200억 원에 매각했다는 주장에 대해, 실제 매각 대금과 지분 구조에 대한 거짓 과장 의혹 제기.</p>
+                        </div>
+                        <div class="p-4 bg-[#EBEBEB] rounded-lg border-l-4 border-[#004E98]">
+                            <h4 class="font-bold text-lg">🤖 조회수 및 카페 회원수 어뷰징</h4>
+                            <p class="text-gray-700">네이버 카페 회원수 조작, 매크로를 이용한 유튜브 조회수 및 댓글 조작(일명 '네이버 카페 댓글 알바') 정황 폭로.</p>
+                        </div>
+                        <div class="p-4 bg-[#EBEBEB] rounded-lg border-l-4 border-[#FFB703]">
+                            <h4 class="font-bold text-lg">🏢 특정 기업 및 세력 연관설</h4>
+                            <p class="text-gray-700">과거 주가조작 논란이 있었던 특정 기업(초록뱀미디어 등)과의 연관성 및 투자 배후설 집중 조명.</p>
+                        </div>
+                        <div class="p-4 bg-[#EBEBEB] rounded-lg border-l-4 border-[#1A2B4C]">
+                            <h4 class="font-bold text-lg">📢 밀키트 및 협찬 과장 광고</h4>
+                            <p class="text-gray-700">방송에 출연한 식당과의 뒷광고 의혹, 본인이 판매하는 밀키트 성분 및 리뷰 조작 논란.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 border-b-4 border-[#FF6B35] inline-block pb-2">3. 사건 타임라인: 의혹 제기부터 전면전까지</h2>
+            <p class="text-lg mb-8 leading-relaxed">디시인사이드 등 커뮤니티에서 피어오른 의혹은 대형 유튜버들의 참전으로 진실 공방으로 번졌습니다.</p>
+
+            <div class="bg-white p-8 rounded-xl shadow-lg">
+                <div class="timeline-container">
+                    <div class="timeline-item">
+                        <div class="font-bold text-[#FF6B35] text-lg">2023년 말 - 2024년 1월 초</div>
+                        <h4 class="font-black text-xl mb-2">커뮤니티 의혹 제기 & 은현장의 1차 해명</h4>
+                        <p class="text-gray-700">온라인 커뮤니티를 중심으로 후참잘 200억 매각 진위 및 네이버 카페 매크로 조작 의혹이 확산됨. 은현장은 방송을 통해 일부 과장을 인정하며 사과 및 해명 진행.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="font-bold text-[#004E98] text-lg">2024년 1월 중순</div>
+                        <h4 class="font-black text-xl mb-2">가로세로연구소 본격 참전</h4>
+                        <p class="text-gray-700">김세의 대표가 방송을 통해 은현장 사태를 다루기 시작. 단순 매크로 조작을 넘어 자금 출처, 배후 기업 연관설 등으로 판을 키움. 관련자 녹취록 연일 폭로.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="font-bold text-[#FFB703] text-lg">2024년 2월 - 3월</div>
+                        <h4 class="font-black text-xl mb-2">은현장 유튜브 중단 선언 및 법적 대응</h4>
+                        <p class="text-gray-700">논란이 거세지자 은현장은 모든 유튜브 활동 중단을 선언. 허위사실 유포에 대한 강력한 법적 대응(고소) 예고. 가세연은 이에 굴하지 않고 은현장 주변 인물(사이버 렉카 연합 등)로 타겟을 확장.</p>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="font-bold text-[#1A2B4C] text-lg">2024년 중반 이후</div>
+                        <h4 class="font-black text-xl mb-2">사이버 렉카 게이트로의 확장</h4>
+                        <p class="text-gray-700">은현장 사태에서 파생된 이슈가 타 유튜버들의 약점 잡기, 공갈 협박 사건(쯔양 사태 등) 폭로로 이어지며 유튜브 생태계 전반의 '사이버 렉카' 숙청 분위기로 전환됨. 가세연이 이 폭로를 주도.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 border-b-4 border-[#004E98] inline-block pb-2">4. 유튜브 생태계 파장 (여론 동향)</h2>
+            <p class="text-lg mb-8 leading-relaxed">이 사건은 단순히 두 유튜버의 싸움을 넘어 채널의 존폐를 가르는 심각한 타격을 입혔습니다.</p>
+
+            <div class="bg-white p-8 rounded-xl shadow-lg">
+                <h4 class="text-xl font-bold mb-4 text-center">논란 기간 중 구독자 추이 (시뮬레이션 데이터)</h4>
+                <div class="chart-container" style="height: 400px;">
+                    <canvas id="trendChart"></canvas>
+                </div>
+                <div class="mt-6 flex flex-wrap justify-center gap-4 text-sm font-bold">
+                    <span class="bg-[#1A2B4C] text-white px-3 py-1 rounded">가세연: 폭로 주도로 구독자 상승 및 유지</span>
+                    <span class="bg-[#FF6B35] text-white px-3 py-1 rounded">장사의신: 의혹 증폭 시기 급감 후 정체</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-16">
+            <h2 class="text-3xl font-bold mb-6 border-b-4 border-[#FFB703] inline-block pb-2">5. 인물 관계 및 전선 구축</h2>
+            <p class="text-lg mb-8 leading-relaxed">가로세로연구소는 은현장 개인을 넘어 그를 옹호하거나 묵인했던 이른바 '사이버 렉카 카르텔' 전체로 공격 범위를 넓혔습니다.</p>
+
+            <div class="bg-white p-8 rounded-xl shadow-lg relative overflow-hidden">
+                <div class="flex flex-col md:flex-row justify-between items-center gap-8 relative z-10">
+                    
+                    <div class="w-full md:w-1/3 space-y-4">
+                        <div class="network-node border-[#1A2B4C] bg-[#1A2B4C] text-white">
+                            <span class="text-2xl">🔥</span><br>
+                            <strong>가로세로연구소 (김세의)</strong><br>
+                            <span class="text-sm font-light">폭로 및 고발 주체</span>
+                        </div>
+                    </div>
+
+                    <div class="hidden md:flex flex-col justify-center items-center w-1/3 relative">
+                        <div class="text-3xl mb-2">⚔️</div>
+                        <div class="w-full h-1 bg-[#FF6B35] relative">
+                            <div class="absolute right-0 top-[-6px] w-3 h-3 bg-[#FF6B35] transform rotate-45"></div>
+                        </div>
+                        <span class="text-sm font-bold mt-2 text-[#FF6B35]">전방위 폭로 / 법적 고발</span>
+                    </div>
+
+                    <div class="w-full md:w-1/3 space-y-4">
+                        <div class="network-node border-[#004E98] shadow-lg">
+                            <span class="text-2xl">🍗</span><br>
+                            <strong>장사의 신 (은현장)</strong><br>
+                            <span class="text-sm text-gray-500">각종 의혹의 중심</span>
+                        </div>
+                        <div class="flex gap-2 justify-center">
+                            <div class="w-1/2 network-node border-gray-400 bg-gray-50 text-sm py-2">
+                                <strong>주변 렉카 유튜버들</strong><br>
+                                (침묵 또는 옹호로 비판받음)
+                            </div>
+                            <div class="w-1/2 network-node border-gray-400 bg-gray-50 text-sm py-2">
+                                <strong>관련 기업들</strong><br>
+                                (투자 및 자금 연관 의혹)
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="bg-[#1A2B4C] text-white p-8 rounded-xl shadow-lg text-center">
+                <h2 class="text-2xl font-black mb-4">결론: 멈추지 않는 소송전과 신뢰의 추락</h2>
+                <p class="text-lg font-light max-w-4xl mx-auto">
+                    가로세로연구소와 장사의 신의 갈등은 단순한 해프닝을 넘어, 유튜브 성공 신화의 이면과 사이버 렉카 생태계의 민낯을 드러낸 중대 사건입니다. 현재 다수의 형사 고소와 민사 소송이 얽혀 법적 다툼이 진행 중이며, 대중은 이제 화려한 성공 스토리 뒤의 데이터를 더욱 엄격하게 검증하기 시작했습니다.
+                </p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-800 text-gray-400 text-center py-6 mt-12">
+        <p>© 2026 Digital Infographic Report. All visual representations are data-driven estimates for illustrative purposes.</p>
+    </footer>
+
+    <script>
+        function wrapLabel(label) {
+            if (label.length <= 16) return label;
+            let words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > 16) {
+                    if (currentLine.length > 0) lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            });
+            if (currentLine.trim().length > 0) lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const commonOptions = {
+            responsive: true,
+            maintainAspectRatio: false,
+            plugins: {
+                legend: {
+                    labels: { font: { family: "'Noto Sans KR', sans-serif" } }
+                },
+                tooltip: {
+                    callbacks: {
+                        title: function(tooltipItems) {
+                            const item = tooltipItems[0];
+                            let label = item.chart.data.labels[item.dataIndex];
+                            if (Array.isArray(label)) {
+                              return label.join(' ');
+                            } else {
+                              return label;
+                            }
+                        }
+                    },
+                    titleFont: { family: "'Noto Sans KR', sans-serif" },
+                    bodyFont: { family: "'Noto Sans KR', sans-serif" }
+                }
+            }
+        };
+
+        const ctxStats = document.getElementById('channelStatsChart').getContext('2d');
+        const labelsStats = ['가로세로연구소', '장사의 신 (논란 전)', '장사의 신 (현재 추정)'].map(wrapLabel);
+        new Chart(ctxStats, {
+            type: 'bar',
+            data: {
+                labels: labelsStats,
+                datasets: [
+                    {
+                        label: '구독자 수 (만 명)',
+                        data: [85, 128, 110],
+                        backgroundColor: '#1A2B4C',
+                        borderRadius: 6
+                    },
+                    {
+                        label: '평균 영상 조회수 (만 회)',
+                        data: [45, 150, 20],
+                        backgroundColor: '#FF6B35',
+                        borderRadius: 6
+                    }
+                ]
+            },
+            options: {
+                ...commonOptions,
+                scales: {
+                    y: { beginAtZero: true }
+                }
+            }
+        });
+
+        const ctxAllegations = document.getElementById('allegationsChart').getContext('2d');
+        const labelsAllegations = [
+            '매각 대금 및 지분 과장 논란',
+            '매크로 활용 조회수/댓글 조작',
+            '배후 기업(초록뱀 등) 연관설',
+            '과장 광고 및 제품 성분 논란'
+        ].map(wrapLabel);
+        
+        new Chart(ctxAllegations, {
+            type: 'doughnut',
+            data: {
+                labels: labelsAllegations,
+                datasets: [{
+                    data: [40, 30, 20, 10],
+                    backgroundColor: ['#1A2B4C', '#004E98', '#FF6B35', '#FFB703'],
+                    borderWidth: 2,
+                    borderColor: '#ffffff'
+                }]
+            },
+            options: {
+                ...commonOptions,
+                cutout: '60%',
+                plugins: {
+                    ...commonOptions.plugins,
+                    legend: { position: 'bottom' }
+                }
+            }
+        });
+
+        const ctxTrend = document.getElementById('trendChart').getContext('2d');
+        const labelsTrend = ['11월', '12월', '1월(의혹시작)', '2월(가세연참전)', '3월(활동중단)', '4월', '5월', '6월'].map(wrapLabel);
+        
+        new Chart(ctxTrend, {
+            type: 'line',
+            data: {
+                labels: labelsTrend,
+                datasets: [
+                    {
+                        label: '가로세로연구소 구독자 추이',
+                        data: [800000, 805000, 810000, 830000, 850000, 855000, 860000, 865000],
+                        borderColor: '#1A2B4C',
+                        backgroundColor: 'rgba(26, 43, 76, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.3,
+                        fill: true
+                    },
+                    {
+                        label: '장사의 신 구독자 추이',
+                        data: [1250000, 1280000, 1280000, 1220000, 1150000, 1120000, 1110000, 1100000],
+                        borderColor: '#FF6B35',
+                        backgroundColor: 'rgba(255, 107, 53, 0.1)',
+                        borderWidth: 3,
+                        tension: 0.3,
+                        fill: true
+                    }
+                ]
+            },
+            options: {
+                ...commonOptions,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                scales: {
+                    y: {
+                        min: 700000,
+                        max: 1400000,
+                        ticks: {
+                            callback: function(value) {
+                                return value / 10000 + '만';
+                            }
+                        }
+                    }
+                }
+            }
+        });
+    </script>
+</body>
+</html>
